@@ -23,6 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: product.name,
     description: product.shortDescription,
+    alternates: { canonical: `/products/${product.slug}` },
   }
 }
 

@@ -1,3 +1,4 @@
+import type { Metadata } from "next"
 import Link from "next/link"
 import Image from "next/image"
 import { notFound } from "next/navigation"
@@ -6,6 +7,17 @@ import { RiArrowLeftLine, RiArrowRightLine } from "@remixicon/react"
 
 export async function generateStaticParams() {
   return COLLECTIONS.map((c) => ({ slug: c.slug }))
+}
+
+export async function generateMetadata(props: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await props.params
+  const collection = getCollectionBySlug(slug)
+  if (!collection) return { title: "Collection Not Found" }
+  return {
+    title: collection.name,
+    description: collection.description,
+    alternates: { canonical: `/collections/${collection.slug}` },
+  }
 }
 
 export default async function CollectionDetailPage(props: { params: Promise<{ slug: string }> }) {

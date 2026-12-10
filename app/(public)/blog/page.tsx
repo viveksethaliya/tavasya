@@ -1,7 +1,10 @@
+import type { Metadata } from "next"
 import Image from "next/image"
 import { BLOG_POSTS } from "@/data/blog"
 import { RiArticleLine } from "@remixicon/react"
 import { BlogCard } from "@/components/marketing/blog-card"
+
+export const metadata: Metadata = { title: "Blog", alternates: { canonical: "/blog" } }
 
 export default function BlogPage() {
   return (

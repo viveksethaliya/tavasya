@@ -1,3 +1,4 @@
+import type { Metadata } from "next"
 import Link from "next/link"
 import Image from "next/image"
 
@@ -9,6 +10,8 @@ export const revalidate = false;
 import { PRODUCTS } from "@/data/products"
 import { RiArrowRightLine, RiDatabase2Line } from "@remixicon/react"
 import { Button } from "@/components/ui/button"
+
+export const metadata: Metadata = { title: "Products", alternates: { canonical: "/products" } }
 
 export default function ProductsPage() {
   return (

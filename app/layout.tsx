@@ -16,9 +16,9 @@ export const metadata: Metadata = {
   },
   description: 'Premium industrial machinery, precision machining solutions, and automated systems for modern manufacturing.',
   robots: 'index, follow',
-  alternates: {
-    canonical: '/',
-  }
+  // NOTE: do not set a canonical here. A root-level canonical of '/' is inherited by
+  // every page and tells Google that all pages are duplicates of the homepage.
+  // Each page sets its own canonical via `alternates`.
 }
 
 export const viewport = {

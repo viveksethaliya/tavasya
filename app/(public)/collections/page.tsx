@@ -1,6 +1,9 @@
+import type { Metadata } from "next"
 import Link from "next/link"
 import { COLLECTIONS } from "@/data/collections"
 import { RiFolder3Line, RiArrowRightLine } from "@remixicon/react"
+
+export const metadata: Metadata = { title: "Machine Collections", alternates: { canonical: "/collections" } }
 
 export default function CollectionsPage() {
   return (

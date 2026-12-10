@@ -12,10 +12,26 @@ const wpScanPatterns = [
 
 const blockedUserAgents = ['meta-externalagent', 'meta-webindexer'];
 
+// Random cache-busting / spam query params (e.g. /?x=81533449952417, /?k=3570829141817)
+// that Google has crawled by the million. The site never uses them, so answer 410 Gone.
+const junkQueryParams = ['x', 'k'];
+
 export function proxy(request: NextRequest) {
-  const { pathname, search } = request.nextUrl;
+  const { pathname, search, searchParams } = request.nextUrl;
   const host = request.headers.get('host');
   const userAgent = (request.headers.get('user-agent') || '').toLowerCase();
+
+  // 0. Junk query-string URLs: 410 before anything else (no redirect hop, no page render).
+  //    410 + noindex tells Google to drop these URLs from the index.
+  if (junkQueryParams.some(param => searchParams.has(param))) {
+    return new NextResponse(null, {
+      status: 410,
+      headers: {
+        'X-Robots-Tag': 'noindex, nofollow',
+        'Cache-Control': 'public, max-age=86400',
+      },
+    });
+  }
 
   // 1. Kill scan/attack traffic FIRST — cheapest possible response, no redirect hop
   if (wpScanPatterns.some(pattern => pattern.test(pathname))) {
