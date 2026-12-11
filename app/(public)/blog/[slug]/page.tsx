@@ -2,7 +2,7 @@ import Image from "next/image"
 import { notFound } from "next/navigation"
 import { BLOG_POSTS, getBlogBySlug } from "@/data/blog"
 import { Metadata } from "next"
-import { RichTextRenderer } from "@/components/marketing/rich-text-renderer"
+import { ArticleBody } from "@/components/marketing/article-body"
 import { SeoJsonLd } from "@/components/marketing/seo-json-ld"
 import { ArticleHeader, PostCard } from "@/components/public/blog-sections"
 import { CustomCta } from "@/components/public/products-sections"
@@ -73,8 +73,8 @@ export default async function BlogDetailPage(props: { params: Promise<{ slug: st
             </div>
           </figure>
         )}
-        <RichTextRenderer
-          content={post.content}
+        <ArticleBody
+          html={post.content}
           className="mx-auto max-w-none prose-slate lg:prose-lg prose-headings:tracking-tight prose-headings:text-[#324E64] prose-a:text-[#324E64] prose-a:underline prose-a:decoration-[#F3BA43] prose-a:underline-offset-4 hover:prose-a:text-[#F3BA43] prose-th:text-[#324E64] prose-table:text-base"
         />
       </article>
