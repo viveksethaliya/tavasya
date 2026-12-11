@@ -4,6 +4,7 @@ import { BLOG_POSTS, getBlogBySlug } from "@/data/blog"
 import { Metadata } from "next"
 import { ArticleBody } from "@/components/marketing/article-body"
 import { SeoJsonLd } from "@/components/marketing/seo-json-ld"
+import { ArticleFaq } from "@/components/public/article-faq"
 import { ArticleHeader, PostCard } from "@/components/public/blog-sections"
 import { CustomCta } from "@/components/public/products-sections"
 import { SITE_URL, abs, breadcrumbLd, metaDesc } from "@/lib/seo"
@@ -63,6 +64,19 @@ export default async function BlogDetailPage(props: { params: Promise<{ slug: st
           { name: post.title, path: `/blog/${post.slug}` },
         ])}
       />
+      {post.faqs && post.faqs.length > 0 && (
+        <SeoJsonLd
+          schema={{
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: post.faqs.map((f) => ({
+              '@type': 'Question',
+              name: f.q,
+              acceptedAnswer: { '@type': 'Answer', text: f.a },
+            })),
+          }}
+        />
+      )}
       <ArticleHeader post={post} minutes={minutes} />
 
       <article className="mx-auto max-w-3xl px-6 pb-16 pt-10 sm:pb-24 sm:pt-14 lg:px-8">
@@ -78,6 +92,8 @@ export default async function BlogDetailPage(props: { params: Promise<{ slug: st
           className="mx-auto max-w-none prose-slate lg:prose-lg prose-headings:tracking-tight prose-headings:text-[#324E64] prose-a:text-[#324E64] prose-a:underline prose-a:decoration-[#F3BA43] prose-a:underline-offset-4 hover:prose-a:text-[#F3BA43] prose-th:text-[#324E64] prose-table:text-base"
         />
       </article>
+
+      {post.faqs && post.faqs.length > 0 && <ArticleFaq faqs={post.faqs} />}
 
       {related.length > 0 && (
         <section className="bg-slate-50 py-16 sm:py-24">

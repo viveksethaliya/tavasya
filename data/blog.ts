@@ -8,6 +8,8 @@ export interface BlogPost {
   author: string;
   /** Shorter title for search results and browser tabs (aim for 60 characters or fewer). */
   seoTitle?: string;
+  /** Optional FAQs shown under the article and published as FAQPage structured data. */
+  faqs?: { q: string; a: string }[];
 }
 
 export const BLOG_POSTS: BlogPost[] = [
@@ -20,6 +22,36 @@ export const BLOG_POSTS: BlogPost[] = [
     // Placeholder photo. Swap for the Pexels featured image once saved in /public/images/blog/.
     imageUrl: "/images/context/peanut-processing-line.webp",
     author: "Tavasya Engineering",
+    faqs: [
+      {
+        q: "What is a destoner machine?",
+        a: "A destoner machine removes stones, glass, lumps of soil and other heavy impurities from grains, pulses, oilseeds and spices. These impurities are often the same size as the product, so a size screen cannot catch them. A destoner separates them by weight instead.",
+      },
+      {
+        q: "How does a destoner machine work?",
+        a: "The product is fed onto a vibrating, slightly inclined deck with air moving up through it. The lighter grain lifts slightly and flows down the deck, while the heavier stones stay in contact with the deck and are carried to the other side and out. The vibration and the airflow can be adjusted to suit each product.",
+      },
+      {
+        q: "What is a specific gravity separator?",
+        a: "A specific gravity separator grades product by density instead of size. Two kernels can look identical and still differ in weight, because one is plump and the other is shrivelled, hollow or insect-damaged. The machine separates the heavier, sound kernels from the lighter, poorer ones.",
+      },
+      {
+        q: "How does a gravity separator work?",
+        a: "Like a destoner, it uses a vibrating deck and air, but it is set up to sort by density. Heavier, sound kernels travel to one side of the deck while lighter kernels and light impurities travel to the other, so you can take off the light fraction as reject and keep a more uniform product.",
+      },
+      {
+        q: "What is the difference between a destoner and a gravity separator?",
+        a: "A destoner removes heavy foreign matter such as stones from your product. A specific gravity separator separates the product itself into heavier and lighter kernels, removing underdeveloped, damaged and light material. One cleans out foreign matter, the other improves uniformity and grade.",
+      },
+      {
+        q: "Which products can be cleaned with a destoner?",
+        a: "Destoners are used for food grains such as wheat, rice and maize, for pulses and legumes, and for oilseeds and spices. Airflow and vibration should be adjustable, because each product behaves differently on the deck.",
+      },
+      {
+        q: "Do I need both a destoner and a gravity separator?",
+        a: "It depends on the problem in your final product. Stones or soil call for a destoner. Light, shrivelled or damaged kernels call for a gravity separator. Many plants use a destoner first and a gravity separator after it. Tell our team what you process and we will recommend a setup.",
+      },
+    ],
     content: `<p>Stones, dust and light, underdeveloped grain all end up in the same sack if your cleaning line is not set up for them. Two machines do most of the heavy lifting for grains, pulses, oilseeds and spices: the <strong>destoner machine</strong> and the <strong>specific gravity separator</strong>. They look similar and both work with vibration and air, so they are often confused. They solve different problems.</p>
 
 <h2>What is a destoner machine and how does it work?</h2>
