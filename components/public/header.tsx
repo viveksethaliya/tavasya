@@ -19,6 +19,18 @@ const navigation = [
 export function PublicHeader() {
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false)
   const pathname = usePathname()
+  const [scrolled, setScrolled] = React.useState(false)
+
+  React.useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  // Pages with a dark hero: header floats transparent over it until the page is scrolled.
+  const isHome = pathname === '/' || pathname === '/about' || pathname === '/products' || pathname === '/collections' || pathname.startsWith('/collections/') || pathname === '/contact' || pathname === '/blog' // pages that start with a full-screen dark hero
+  const overHero = isHome && !scrolled
 
   const isActive = (path: string) => {
     if (path === '/') return pathname === '/'
@@ -27,14 +39,22 @@ export function PublicHeader() {
 
   return (
     <>
-      <header className="sticky top-0 z-50 w-full border-b border-slate-200 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/80">
+      <header
+        className={cn(
+          "top-0 z-50 w-full border-b transition-colors duration-300",
+          isHome ? "fixed" : "sticky",
+          overHero
+            ? "border-transparent bg-transparent"
+            : "border-slate-200 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/80"
+        )}
+      >
       <nav className="mx-auto flex max-w-7xl items-center justify-between p-4 lg:px-8" aria-label="Global">
         <div className="flex lg:flex-1">
           <Link href="/" className="-m-1.5 p-1.5 flex items-center gap-2">
             <span className="sr-only">Tavasya Machine Solutions</span>
             <div className="relative h-10 w-40">
               <Image
-                src="/logo-e11.png"
+                src={overHero ? "/logo-white.png" : "/logo-navy.png"}
                 alt="Tavasya Logo"
                 fill
                 sizes="160px"
@@ -47,7 +67,7 @@ export function PublicHeader() {
         <div className="flex lg:hidden">
           <button
             type="button"
-            className="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-slate-700"
+            className={cn("-m-2.5 inline-flex items-center justify-center rounded-md p-2.5", overHero ? "text-white" : "text-slate-700")}
             onClick={() => setMobileMenuOpen(true)}
           >
             <span className="sr-only">Open main menu</span>
@@ -60,8 +80,10 @@ export function PublicHeader() {
               key={item.name}
               href={item.href}
               className={cn(
-                "text-sm font-semibold leading-6 transition-colors hover:text-[#324E64] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3BA43] rounded-md px-3 py-2",
-                isActive(item.href) ? "text-[#324E64] bg-slate-100" : "text-slate-600"
+                "text-sm font-semibold leading-6 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3BA43] rounded-md px-3 py-2",
+                overHero
+                  ? cn("hover:text-[#F3BA43]", isActive(item.href) ? "text-white bg-white/15" : "text-white/85")
+                  : cn("hover:text-[#324E64]", isActive(item.href) ? "text-[#324E64] bg-slate-100" : "text-slate-600")
               )}
             >
               {item.name}
@@ -89,7 +111,7 @@ export function PublicHeader() {
                 <span className="sr-only">Tavasya Machine Solutions</span>
                 <div className="relative h-8 w-32">
                   <Image
-                    src="/logo-e10.png"
+                    src="/logo-navy.png"
                     alt="Tavasya Logo"
                     fill
                     sizes="128px"
